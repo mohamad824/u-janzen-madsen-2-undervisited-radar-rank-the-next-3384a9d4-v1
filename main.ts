@@ -731,8 +731,11 @@ function processDir(inDir, outDir) {
 function main() {
   // The grader mounts one case at /input and collects /output; the local
   // process driver instead names per-case directories in the environment.
-  const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  // Only absolute paths from the environment are honored.
+  const envIn = process.env.MAKEFUN_INPUT_DIR;
+  const envOut = process.env.MAKEFUN_OUTPUT_DIR;
+  const inDir = typeof envIn === "string" && envIn.startsWith("/") ? envIn : "/input";
+  const outDir = typeof envOut === "string" && envOut.startsWith("/") ? envOut : "/output";
   processDir(inDir, outDir);
 }
 main();
